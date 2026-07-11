@@ -1,22 +1,25 @@
 services:
   - type: web
-    name: testvex-backend
+    name: exammaster-backend
     env: node
-    region: singapore
+    region: oregon          # or singapore, frankfurt — pick nearest to your users
+    plan: free              # change to 'starter' to avoid sleep entirely
+    rootDir: backend        # relative to repo root (adjust if your repo structure differs)
     buildCommand: npm install
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 5000
       - key: MONGODB_URI
-        value: mongodb+srv://testvex9_db_user:0lV2XvQIZMIs2DgH@testvexdb.d61oxis.mongodb.net/?appName=testvexDb
+        sync: false         # set in Render dashboard (secret)
       - key: DB_NAME
-        value: testvex
+        value: exammaster
       - key: JWT_SECRET
-        value: testvex_jwt_super_secret_key_2025_exammaster
+        sync: false         # set in Render dashboard (secret)
       - key: JWT_EXPIRE
         value: 7d
       - key: CORS_ORIGIN
-        value: https://your-frontend.netlify.app
+        sync: false         # set to your Vercel URL e.g. https://exammaster.vercel.app
